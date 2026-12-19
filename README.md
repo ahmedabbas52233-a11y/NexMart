@@ -72,15 +72,15 @@
 | Technology | Purpose | Why chosen |
 |-----------|---------|------------|
 | **Next.js 14** | Framework | App Router unifies frontend, API routes, and SSR in one project |
-| **TypeScript** | Type safety | Strict mode — catches bugs at compile time, not in production |
+| **TypeScript** | Type safety | Strict mode: catches bugs at compile time, not in production |
 | **Prisma** | ORM | Type-safe queries, auto-migrations, excellent DX over raw SQL |
 | **PostgreSQL** | Database | ACID compliance, JSON support, production reliability |
 | **NextAuth** | Authentication | CSRF protection, OAuth support, and session management out of the box |
 | **Zustand** | State management | No provider boilerplate; localStorage persistence middleware built in |
 | **Tailwind CSS** | Styling | Design system tokens, utility-first, zero runtime CSS-in-JS overhead |
-| **Radix Slot** | Composition | `@radix-ui/react-slot` powers the Button's `asChild` pattern — the only Radix primitive actually used |
+| **Radix Slot** | Composition | `@radix-ui/react-slot` powers the Button's `asChild` pattern: the only Radix primitive actually used |
 | **Zod** | Validation | Runtime schema validation on all API inputs; inferred TypeScript types |
-| **bcryptjs** | Password hashing | 12 salt rounds (~250ms) — slow enough to resist brute force |
+| **bcryptjs** | Password hashing | 12 salt rounds (~250ms): slow enough to resist brute force |
 | **Vitest** | Testing | Vite-native, fast HMR test runner with native ESM and TypeScript support |
 
 ---
@@ -94,8 +94,8 @@
 - Product detail page with a working multi-image gallery, add-to-cart with quantity selector, related products
 - Slide-over cart drawer with live item count badge
 - Full cart page with quantity controls and order summary
-- Wishlist — save products for later, with a live count badge in the header
-- Checkout — real shipping-address form, server-side stock re-validation, order creation (demo only: no real payment is processed)
+- Wishlist: save products for later, with a live count badge in the header
+- Checkout: real shipping-address form, server-side stock re-validation, order creation (demo only: no real payment is processed)
 - Order history and order detail/confirmation pages
 - Static content pages: About, Contact, FAQ, Privacy Policy, Terms & Conditions
 - `sitemap.xml` and `robots.txt` generated from live category/product data
@@ -104,12 +104,12 @@
 - Email/password registration with Zod validation
 - JWT sessions via NextAuth (30-day expiry)
 - Role-based access control: `USER` vs `ADMIN`
-- Edge middleware route protection for `/admin` — server-side, not client-side guards
+- Edge middleware route protection for `/admin`: server-side, not client-side guards
 - Google OAuth integration (configure `GOOGLE_CLIENT_ID` to enable)
-- Rate-limited login (10 attempts / 15 min per IP) — prevents credential brute-forcing
+- Rate-limited login (10 attempts / 15 min per IP): prevents credential brute-forcing
 - Forgot/reset password flow with single-use, hashed, expiring tokens (email sent via Resend if configured, otherwise logged to the console for local testing)
 
-**Admin Panel** (`/admin` — ADMIN role required, enforced in middleware)
+**Admin Panel** (`/admin`: ADMIN role required, enforced in middleware)
 - Dashboard: inventory value, low-stock alerts, recently added products
 - Product CRUD: create, edit, soft-delete, with category selection and image upload (via Vercel Blob, optional) or manual URL
 - Orders: view all orders, update fulfillment status
@@ -118,11 +118,11 @@
 - Settings: read-only overview of store configuration constants
 
 **Cart & Checkout**
-- Server-side persistence (PostgreSQL) — survives page refresh and device switches
+- Server-side persistence (PostgreSQL): survives page refresh and device switches
 - Optimistic UI updates with automatic rollback on API error
 - Upsert logic: adding the same product increments quantity
 - Stock validation against the *cumulative* cart quantity, not just each increment
-- Checkout runs in a single database transaction: re-validates stock, decrements it, snapshots line items, and clears the cart — all or nothing
+- Checkout runs in a single database transaction: re-validates stock, decrements it, snapshots line items, and clears the cart, all or nothing
 
 **Security**
 - Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy on every response
@@ -170,7 +170,7 @@ ecommerce-fullstack-design/
 │   ├── auth.ts                   # NextAuth configuration (rate-limited credentials + optional Google)
 │   ├── categories.ts             # Cached category fetch (unstable_cache)
 │   ├── email.ts                  # Password reset email (Resend, with console fallback)
-│   ├── env.ts                    # Zod env validation — fails fast on missing vars
+│   ├── env.ts                    # Zod env validation: fails fast on missing vars
 │   └── rate-limit.ts             # In-memory token bucket rate limiter
 ├── __tests__/                    # Vitest test suite (121 tests)
 │   ├── lib/                      # utils, rate-limit, auth (authorize + rate limiting)
@@ -180,7 +180,7 @@ ecommerce-fullstack-design/
 │   └── components/               # ProductCard, Header, Footer
 ├── prisma/
 │   ├── schema.prisma             # Database schema (users, products, cart, wishlist, orders)
-│   └── seed.ts                   # Sample data — real, verified product photos (Pexels)
+│   └── seed.ts                   # Sample data: real, verified product photos (Pexels)
 ├── types/                        # Shared TypeScript interfaces
 ├── middleware.ts                 # Edge route protection + security headers
 ├── vitest.config.ts              # Test configuration
@@ -195,7 +195,7 @@ ecommerce-fullstack-design/
 ### Prerequisites
 
 - Node.js 20+
-- PostgreSQL database — [Neon](https://neon.tech) free tier works out of the box
+- PostgreSQL database: [Neon](https://neon.tech) free tier works out of the box
 
 ### 1. Clone & Install
 
@@ -214,10 +214,10 @@ cp .env.example .env.local
 Edit `.env.local`:
 
 ```env
-# PostgreSQL — get a free DB at neon.tech
+# PostgreSQL: get a free DB at neon.tech
 DATABASE_URL="postgresql://user:password@host/ecommerce?schema=public&sslmode=require"
 
-# NextAuth — generate with: openssl rand -base64 32
+# NextAuth: generate with: openssl rand -base64 32
 NEXTAUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="your-32-char-secret-here"
 
@@ -225,10 +225,10 @@ NEXTAUTH_SECRET="your-32-char-secret-here"
 GOOGLE_CLIENT_ID=""
 GOOGLE_CLIENT_SECRET=""
 
-# Vercel Blob (optional — real image uploads in the admin product form)
+# Vercel Blob (optional: real image uploads in the admin product form)
 BLOB_READ_WRITE_TOKEN=""
 
-# Resend (optional — real password-reset emails; otherwise logged to console)
+# Resend (optional: real password-reset emails; otherwise logged to console)
 RESEND_API_KEY=""
 EMAIL_FROM="NexMart <onboarding@resend.dev>"
 
@@ -257,7 +257,7 @@ npm run dev
 | Role  | Email                 | Password   |
 |-------|-----------------------|------------|
 | Admin | `admin@nexmart.com`   | `Admin123!` |
-| User  | Register at `/auth/signup` | —     |
+| User  | Register at `/auth/signup` | - |
 
 ---
 
@@ -303,7 +303,7 @@ __tests__/
 ### Vercel + Neon (recommended)
 
 1. Push to GitHub
-2. Import the repo at [vercel.com](https://vercel.com) — Next.js is auto-detected
+2. Import the repo at [vercel.com](https://vercel.com), Next.js is auto-detected
 3. Add environment variables in the Vercel dashboard (same as `.env.local`)
 4. Deploy
 
@@ -328,9 +328,9 @@ NEXTAUTH_SECRET="$(openssl rand -base64 32)"
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `GET` | `/api/products` | — | List products — supports `search`, `category`, `minPrice`, `maxPrice`, `sortBy`, `page`, `limit` |
+| `GET` | `/api/products` | - | List products: supports `search`, `category`, `minPrice`, `maxPrice`, `sortBy`, `page`, `limit` |
 | `POST` | `/api/products` | Admin | Create product |
-| `GET` | `/api/products/[id]` | — | Get product by id or slug |
+| `GET` | `/api/products/[id]` | - | Get product by id or slug |
 | `PATCH` | `/api/products/[id]` | Admin | Update product fields |
 | `DELETE` | `/api/products/[id]` | Admin | Soft-delete (sets `isActive: false`) |
 
@@ -356,17 +356,17 @@ NEXTAUTH_SECRET="$(openssl rand -base64 32)"
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | `GET` | `/api/orders` | ✓ | List the current user's orders |
-| `POST` | `/api/orders` | ✓ | Checkout — creates an order from the cart in a single transaction (re-validates stock, decrements it, clears cart) |
+| `POST` | `/api/orders` | ✓ | Checkout: creates an order from the cart in a single transaction (re-validates stock, decrements it, clears cart) |
 | `GET` | `/api/orders/[id]` | ✓ | Get an order (owner or admin only) |
 
 ### Auth
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `POST` | `/api/auth/register` | — | Create account (name, email, password — Zod validated) |
-| `POST` | `/api/auth/forgot-password` | — | Request a reset link (rate-limited; no user enumeration) |
-| `POST` | `/api/auth/reset-password` | — | Reset password with a valid token |
-| `GET/POST` | `/api/auth/[...nextauth]` | — | NextAuth session handlers (rate-limited credentials login) |
+| `POST` | `/api/auth/register` | - | Create account (name, email, password: Zod validated) |
+| `POST` | `/api/auth/forgot-password` | - | Request a reset link (rate-limited; no user enumeration) |
+| `POST` | `/api/auth/reset-password` | - | Reset password with a valid token |
+| `GET/POST` | `/api/auth/[...nextauth]` | - | NextAuth session handlers (rate-limited credentials login) |
 
 ### Admin
 
@@ -391,13 +391,13 @@ NEXTAUTH_SECRET="$(openssl rand -base64 32)"
 | Password reset | Single-use, SHA-256-hashed, 1-hour-expiring tokens; no user enumeration |
 | CSRF | Built into NextAuth |
 | XSS | React escapes all output by default |
-| SQL injection | Prisma parameterized queries — no raw SQL |
+| SQL injection | Prisma parameterized queries: no raw SQL |
 | Headers | CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy on every response |
 | Admin routes | Verified server-side in middleware (JWT role check) and in every admin API route |
 | Route protection | Edge middleware (runs before page render) |
 | Input validation | Zod schemas on every API endpoint |
-| Rate limiting | Token bucket — 5 register / 10 login attempts per IP per 15 min |
-| Env validation | Zod schema in `lib/env.ts` — app refuses to start with missing vars |
+| Rate limiting | Token bucket: 5 register / 10 login attempts per IP per 15 min |
+| Env validation | Zod schema in `lib/env.ts`: app refuses to start with missing vars |
 | Security headers | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` |
 
 ---
@@ -414,7 +414,7 @@ CartItem      → userId + productId (composite unique), quantity
 WishlistItem  → userId + productId (composite unique)
 Order         → orderNumber (unique), userId, status, subtotal/shipping/tax/total,
                 shipping address fields
-OrderItem     → orderId, productId (nullable — survives product deletion),
+OrderItem     → orderId, productId (nullable: survives product deletion),
                 productName/productImage/price snapshotted at purchase time
 PasswordResetToken → email, tokenHash (unique, SHA-256), expiresAt, usedAt
 Account       → NextAuth OAuth accounts
@@ -438,4 +438,4 @@ Session       → NextAuth sessions
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT: see [LICENSE](./LICENSE).
