@@ -2,7 +2,7 @@
 
 # NexMart
 
-### Production-grade full-stack eCommerce platform
+### Full-stack e-commerce platform
 
 [![CI](https://github.com/ahmedabbas52233-a11y/NexMart/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedabbas52233-a11y/NexMart/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=nextdotjs)](https://nextjs.org/)
@@ -433,6 +433,16 @@ Session       → NextAuth sessions
 | Danger | `#FA3434` |
 | Background | `#F7FAFC` |
 | Font | Inter (Google Fonts) |
+
+## Contributing
+
+Issues and pull requests are welcome. To get started:
+
+1. Fork the repo and create a branch from `main`.
+2. Follow the setup steps above and make sure the tests pass.
+3. Open a pull request that explains what you changed and why.
+
+Not sure where to start? Open an issue describing what you would like to work on and I will help you scope it.
 
 ---
 
