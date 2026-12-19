@@ -282,7 +282,7 @@ export default async function HomePage() {
                   An easy way to send requests to all suppliers
                 </h2>
                 <p className="text-white/80 text-sm leading-relaxed max-w-md">
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.
+                  Describe the item and quantity you need, and suppliers can reply with a quote.
                 </p>
               </div>
               <div className="bg-white rounded-lg p-6 shadow-lg">
