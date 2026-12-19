@@ -46,8 +46,8 @@ export function Footer() {
               <span className="text-xl font-bold">NexMart</span>
             </Link>
             <p className="text-sm text-[#8B96A5] mb-4 leading-relaxed">
-              Best information about the company goes here but now lorem ipsum
-              is
+              A demo electronics and lifestyle store built with Next.js,
+              Prisma and PostgreSQL.
             </p>
             {/* Social links */}
             <div className="flex items-center gap-3">
