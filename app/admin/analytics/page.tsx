@@ -30,7 +30,7 @@ function RevenueBarChart({ data }: { data: { date: string; revenue: number }[] }
             y={height - barHeight}
             width={Math.max(barWidth - 2, 1)}
             height={barHeight}
-            fill={d.revenue > 0 ? "#0D6EFD" : "#E5E7EB"}
+            fill={d.revenue > 0 ? "#1E5A48" : "#E5E7EB"}
             rx={1}
           >
             <title>{`${d.date}: ${formatPrice(d.revenue)}`}</title>

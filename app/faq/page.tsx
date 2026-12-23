@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "How does shipping and tax work?",
-    a: "Orders over $500 get free shipping; otherwise a flat $15 shipping fee applies, plus an 8% tax rate on the subtotal. These are demo values, not configurable per-order.",
+    a: "Orders over $75 get free shipping; otherwise a flat $15 shipping fee applies, plus an 8% tax rate on the subtotal. These are demo values, not configurable per-order.",
   },
   {
     q: "Is my data safe?",

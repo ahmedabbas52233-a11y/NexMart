@@ -39,7 +39,7 @@ export function serialize<T>(data: T): any {
   return JSON.parse(JSON.stringify(data));
 }
 
-export const FREE_SHIPPING_THRESHOLD = 500;
+export const FREE_SHIPPING_THRESHOLD = 75;
 export const STANDARD_SHIPPING_COST = 15;
 export const TAX_RATE = 0.08;
 

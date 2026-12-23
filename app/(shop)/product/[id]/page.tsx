@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { formatPrice, calculateDiscount, serialize } from "@/lib/utils";
+import { formatPrice, calculateDiscount, serialize, FREE_SHIPPING_THRESHOLD } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/product/product-card";
 import { ProductGallery } from "@/components/product/product-gallery";
@@ -10,7 +10,6 @@ import {
   Star, 
   Truck, 
   Shield, 
-  RotateCcw,
   Check,
 } from "lucide-react";
 import { AddToCartButton } from "@/components/product/add-to-cart-button";
@@ -113,7 +112,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <Badge variant="secondary">{product.brand}</Badge>
               )}
             </div>
-            <h1 className="text-heading-1 text-text-primary">{product.name}</h1>
+            <h1 className="font-display text-heading-1 font-bold tracking-tight text-primary-800">{product.name}</h1>
 
             <div className="flex items-center gap-3 mt-3">
               <div className="flex items-center gap-1">
@@ -185,20 +184,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <ProductActions productId={product.id} productName={product.name} />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-4">
-            <div className="flex flex-col items-center gap-2 p-3 rounded-lg bg-surface border border-border text-center">
-              <Truck className="h-6 w-6 text-primary" />
-              <span className="text-xs text-text-secondary">Free Shipping</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 p-3 rounded-lg bg-surface border border-border text-center">
-              <Shield className="h-6 w-6 text-primary" />
-              <span className="text-xs text-text-secondary">2 Year Warranty</span>
-            </div>
-            <div className="flex flex-col items-center gap-2 p-3 rounded-lg bg-surface border border-border text-center">
-              <RotateCcw className="h-6 w-6 text-primary" />
-              <span className="text-xs text-text-secondary">30-Day Returns</span>
-            </div>
-          </div>
+          <ul className="grid gap-3 pt-4 sm:grid-cols-2">
+            <li className="flex items-start gap-3 rounded-xl bg-surface p-3 ring-1 ring-border-light">
+              <Truck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              <span className="text-sm text-text-muted">
+                {Number(product.price) > FREE_SHIPPING_THRESHOLD
+                  ? "Ships free"
+                  : `Free shipping on orders over ${formatPrice(FREE_SHIPPING_THRESHOLD)}`}
+              </span>
+            </li>
+            <li className="flex items-start gap-3 rounded-xl bg-surface p-3 ring-1 ring-border-light">
+              <Shield className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              <span className="text-sm text-text-muted">
+                Demo store: checkout works, but no payment is taken.
+              </span>
+            </li>
+          </ul>
         </div>
       </div>
 

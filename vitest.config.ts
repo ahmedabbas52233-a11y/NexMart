@@ -21,6 +21,7 @@ export default defineConfig({
         "node_modules",
         ".next",
         "prisma",
+        "lib/generated/**",
         "**/*.d.ts",
         "**/*.config.*",
         "**/index.ts",

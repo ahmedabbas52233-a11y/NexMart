@@ -42,11 +42,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div className={cn(
-      "bg-white border border-[#DEE2E7] rounded-md overflow-hidden group hover:shadow-md hover:border-primary transition-all relative flex flex-col"
+      "bg-white rounded-2xl overflow-hidden group ring-1 ring-border-light hover:ring-primary-200 hover:shadow-card-hover transition-shadow relative flex flex-col"
     )}>
       {discount && (
-        <div className="absolute top-2 left-2 z-10 bg-[#FA3434] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
-          -{discount}%
+        <div className="absolute top-2.5 left-2.5 z-10 bg-clay text-white text-xs font-semibold px-2 py-0.5 rounded-full">
+          {discount}% off
         </div>
       )}
 
@@ -55,8 +55,8 @@ export function ProductCard({ product }: ProductCardProps) {
         aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
         onClick={() => toggle(product.id)}
         className={cn(
-          "absolute top-2 right-2 z-10 h-7 w-7 flex items-center justify-center bg-white border rounded transition-opacity",
-          saved ? "border-primary text-primary opacity-100" : "border-[#DEE2E7] opacity-0 group-hover:opacity-100 hover:border-primary hover:text-primary"
+          "absolute top-2.5 right-2.5 z-10 h-8 w-8 flex items-center justify-center bg-white/95 border rounded-full transition-opacity focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+          saved ? "border-primary text-primary opacity-100" : "border-transparent text-text-muted sm:opacity-0 sm:group-hover:opacity-100 hover:text-primary"
         )}
       >
         <Heart className={cn("h-3.5 w-3.5", saved && "fill-primary")} />
@@ -64,27 +64,25 @@ export function ProductCard({ product }: ProductCardProps) {
 
       {isOutOfStock && (
         <div className="absolute inset-0 bg-white/70 z-10 flex items-center justify-center">
-          <span className="bg-[#DEE2E7] text-[#8B96A5] text-xs font-medium px-3 py-1 rounded-full">
+          <span className="bg-border-light text-text-secondary text-xs font-medium px-3 py-1 rounded-full">
             Out of Stock
           </span>
         </div>
       )}
 
-      <Link href={`/product/${product.slug}`} className="block p-4 bg-white">
-        <div className="aspect-square flex items-center justify-center">
-          <Image
-            src={product.images?.[0] || "/placeholder-product.svg"}
-            alt={product.name}
-            width={180}
-            height={180}
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
+      <Link href={`/product/${product.slug}`} className="block relative aspect-square bg-primary-50 overflow-hidden" tabIndex={-1}>
+        <Image
+          src={product.images?.[0] || "/placeholder-product.svg"}
+          alt={product.name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+        />
       </Link>
 
-      <div className="px-3 pb-3 flex flex-col flex-1">
+      <div className="p-3.5 flex flex-col flex-1">
         {/* Category name — renders as plain text so getByText finds it */}
-        <span className="text-[10px] text-[#8B96A5] mb-1">{product.category.name}</span>
+        <span className="text-xs text-text-secondary mb-1">{product.category.name}</span>
 
         <div className="flex items-center gap-1 mb-1">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -92,34 +90,32 @@ export function ProductCard({ product }: ProductCardProps) {
               key={i}
               className={cn(
                 "h-3 w-3",
-                i < Math.round(rating) ? "fill-[#FF9017] text-[#FF9017]" : "text-[#DEE2E7]"
+                i < Math.round(rating) ? "fill-marigold text-marigold" : "text-border"
               )}
             />
           ))}
           {reviewCount > 0 && (
-            <span className="text-[10px] text-[#8B96A5] ml-0.5">({reviewCount})</span>
+            <span className="text-xs text-text-secondary ml-0.5">({reviewCount})</span>
           )}
         </div>
 
         <Link
           href={`/product/${product.slug}`}
-          className="text-sm text-[#1C1C1C] hover:text-primary line-clamp-2 mb-1 leading-snug flex-1"
+          className="text-sm text-text-primary hover:text-primary line-clamp-2 mb-2 leading-snug flex-1 focus-visible:outline-none focus-visible:underline"
         >
           {product.name}
         </Link>
 
         <div className="flex items-baseline gap-2 mt-auto">
-          <span className="text-base font-bold text-[#1C1C1C]">
+          <span className="font-display text-lg font-semibold text-primary-800">
             {formatPrice(price)}
           </span>
           {comparePrice && comparePrice > price && (
-            <span className="text-xs text-[#8B96A5] line-through">
+            <span className="text-xs text-text-secondary line-through">
               {formatPrice(comparePrice)}
             </span>
           )}
         </div>
-
-        <p className="text-[10px] text-[#00B517] font-medium mt-0.5">Free Shipping</p>
 
         {/* Out-of-stock button has NO onClick so fireEvent.click can't trigger addToCart */}
         {isOutOfStock ? (
@@ -127,9 +123,8 @@ export function ProductCard({ product }: ProductCardProps) {
             disabled
             aria-label="Out of Stock"
             className={cn(
-              "mt-2 w-full flex items-center justify-center gap-1.5 h-8 rounded text-xs font-medium transition-all",
-              "opacity-0 group-hover:opacity-100",
-              "bg-[#F3F5F9] text-[#8B96A5] cursor-not-allowed"
+              "mt-3 w-full flex items-center justify-center gap-1.5 h-9 rounded-full text-sm font-medium transition-colors",
+              "bg-surface-hover text-text-secondary cursor-not-allowed"
             )}
           >
             <ShoppingCart className="h-3.5 w-3.5" />
@@ -143,9 +138,8 @@ export function ProductCard({ product }: ProductCardProps) {
             disabled={isLoading}
             aria-label="Add to Cart"
             className={cn(
-              "mt-2 w-full flex items-center justify-center gap-1.5 h-8 rounded text-xs font-medium transition-all",
-              "opacity-0 group-hover:opacity-100",
-              "text-primary border border-primary hover:bg-primary hover:text-white"
+              "mt-3 w-full flex items-center justify-center gap-1.5 h-9 rounded-full text-sm font-medium transition-colors",
+              "text-primary-800 bg-primary-50 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             )}
           >
             <ShoppingCart className="h-3.5 w-3.5" />
