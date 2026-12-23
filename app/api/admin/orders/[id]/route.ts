@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { authOptions } from "@/lib/auth";
 import { z } from "zod";
@@ -15,9 +15,10 @@ const updateOrderSchema = z.object({
  */
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session?.user || session.user.role !== "ADMIN") {
@@ -32,13 +33,13 @@ export async function PATCH(
 
     if (!result.success) {
       return NextResponse.json(
-        { success: false, error: result.error.errors[0].message },
+        { success: false, error: result.error.issues[0].message },
         { status: 400 }
       );
     }
 
     const order = await prisma.order.update({
-      where: { id: params.id },
+      where: { id: id },
       data: { status: result.data.status },
       include: { items: true },
     });

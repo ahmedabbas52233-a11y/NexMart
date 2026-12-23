@@ -5,9 +5,9 @@
 ### Full-stack e-commerce platform
 
 [![CI](https://github.com/ahmedabbas52233-a11y/NexMart/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedabbas52233-a11y/NexMart/actions/workflows/ci.yml)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=nextdotjs)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Prisma](https://img.shields.io/badge/Prisma-5.14-2D3748?logo=prisma)](https://www.prisma.io/)
+[![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma)](https://www.prisma.io/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
 [![Tests](https://img.shields.io/badge/tests-121%20passing-brightgreen?logo=vitest)](./\_\_tests\_\_)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -69,7 +69,7 @@
 
 | Technology | Purpose | Why chosen |
 |-----------|---------|------------|
-| **Next.js 14** | Framework | App Router unifies frontend, API routes, and SSR in one project |
+| **Next.js 16** | Framework | App Router unifies frontend, API routes, and SSR in one project |
 | **TypeScript** | Type safety | Strict mode: catches bugs at compile time, not in production |
 | **Prisma** | ORM | Type-safe queries, auto-migrations, excellent DX over raw SQL |
 | **PostgreSQL** | Database | ACID compliance, JSON support, production reliability |
@@ -102,12 +102,12 @@
 - Email/password registration with Zod validation
 - JWT sessions via NextAuth (30-day expiry)
 - Role-based access control: `USER` vs `ADMIN`
-- Edge middleware route protection for `/admin`: server-side, not client-side guards
+- Proxy (formerly middleware) route protection for `/admin`: server-side, not client-side guards
 - Google OAuth integration (configure `GOOGLE_CLIENT_ID` to enable)
 - Rate-limited login (10 attempts / 15 min per IP): prevents credential brute-forcing
 - Forgot/reset password flow with single-use, hashed, expiring tokens (email sent via Resend if configured, otherwise logged to the console for local testing)
 
-**Admin Panel** (`/admin`: ADMIN role required, enforced in middleware)
+**Admin Panel** (`/admin`: ADMIN role required, enforced in the proxy)
 - Dashboard: inventory value, low-stock alerts, recently added products
 - Product CRUD: create, edit, soft-delete, with category selection and image upload (via Vercel Blob, optional) or manual URL
 - Orders: view all orders, update fulfillment status
@@ -174,13 +174,13 @@ ecommerce-fullstack-design/
 │   ├── lib/                      # utils, rate-limit, auth (authorize + rate limiting)
 │   ├── hooks/useCart.test.ts     # Zustand store tests
 │   ├── api/                      # cart, products, orders, wishlist route tests
-│   ├── middleware.test.ts        # Admin route protection tests
+│   ├── proxy.test.ts             # Admin route protection tests
 │   └── components/               # ProductCard, Header, Footer
 ├── prisma/
 │   ├── schema.prisma             # Database schema (users, products, cart, wishlist, orders)
 │   └── seed.ts                   # Sample data: real, verified product photos (Pexels)
 ├── types/                        # Shared TypeScript interfaces
-├── middleware.ts                 # Edge route protection + security headers
+├── proxy.ts                      # Route protection + security headers (Next 16 proxy)
 ├── vitest.config.ts              # Test configuration
 ├── vitest.setup.ts               # Global test setup
 └── .github/workflows/ci.yml     # CI: lint → test → build

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { getNavCategories } from "@/lib/categories";
 import { Providers } from "@/components/layout/providers";
@@ -7,10 +7,13 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CartDrawer } from "@/components/layout/cart-drawer";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Self-hosted (no build-time request to Google Fonts). Inter is licensed
+// under the SIL Open Font License.
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
   display: "swap",
   variable: "--font-inter",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {

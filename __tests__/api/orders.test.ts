@@ -10,7 +10,7 @@ class MockPrismaClientKnownRequestError extends Error {
   }
 }
 
-vi.mock("@prisma/client", () => ({
+vi.mock("@/lib/generated/prisma/client", () => ({
   Prisma: { PrismaClientKnownRequestError: MockPrismaClientKnownRequestError },
 }));
 
@@ -249,7 +249,7 @@ describe("/api/orders", () => {
   describe("GET /api/orders/[id] (ownership check)", () => {
     it("rejects unauthenticated requests", async () => {
       mockGetServerSession.mockResolvedValue(null);
-      const res = await getOrder(makeRequest("GET"), { params: { id: "order-1" } });
+      const res = await getOrder(makeRequest("GET"), { params: Promise.resolve({ id: "order-1" }) });
       expect(res.status).toBe(401);
     });
 
@@ -257,7 +257,7 @@ describe("/api/orders", () => {
       mockGetServerSession.mockResolvedValue({ user: { id: "user-1" } });
       mockPrisma.order.findUnique.mockResolvedValue(null);
 
-      const res = await getOrder(makeRequest("GET"), { params: { id: "missing" } });
+      const res = await getOrder(makeRequest("GET"), { params: Promise.resolve({ id: "missing" }) });
       expect(res.status).toBe(404);
     });
 
@@ -265,7 +265,7 @@ describe("/api/orders", () => {
       mockGetServerSession.mockResolvedValue({ user: { id: "user-1", role: "USER" } });
       mockPrisma.order.findUnique.mockResolvedValue({ id: "order-1", userId: "someone-else" });
 
-      const res = await getOrder(makeRequest("GET"), { params: { id: "order-1" } });
+      const res = await getOrder(makeRequest("GET"), { params: Promise.resolve({ id: "order-1" }) });
       expect(res.status).toBe(403);
     });
 
@@ -273,7 +273,7 @@ describe("/api/orders", () => {
       mockGetServerSession.mockResolvedValue({ user: { id: "admin-1", role: "ADMIN" } });
       mockPrisma.order.findUnique.mockResolvedValue({ id: "order-1", userId: "someone-else" });
 
-      const res = await getOrder(makeRequest("GET"), { params: { id: "order-1" } });
+      const res = await getOrder(makeRequest("GET"), { params: Promise.resolve({ id: "order-1" }) });
       expect(res.status).toBe(200);
     });
 
@@ -281,7 +281,7 @@ describe("/api/orders", () => {
       mockGetServerSession.mockResolvedValue({ user: { id: "user-1", role: "USER" } });
       mockPrisma.order.findUnique.mockResolvedValue({ id: "order-1", userId: "user-1" });
 
-      const res = await getOrder(makeRequest("GET"), { params: { id: "order-1" } });
+      const res = await getOrder(makeRequest("GET"), { params: Promise.resolve({ id: "order-1" }) });
       expect(res.status).toBe(200);
     });
   });

@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { Suspense } from "react";
 import Link from "next/link";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { ProductCard } from "@/components/product/product-card";
 import { serialize } from "@/lib/utils";
@@ -15,18 +15,20 @@ import {
   ArrowRight
 } from "lucide-react";
 
-interface ProductsPageProps {
-  searchParams: {
+type ProductSearchParams = {
     category?: string;
     search?: string;
     minPrice?: string;
     maxPrice?: string;
     sortBy?: "price-asc" | "price-desc" | "newest" | "rating";
     page?: string;
-  };
+};
+
+interface ProductsPageProps {
+  searchParams: Promise<ProductSearchParams>;
 }
 
-async function getProducts(searchParams: ProductsPageProps["searchParams"]) {
+async function getProducts(searchParams: ProductSearchParams) {
   const page = parseInt(searchParams.page || "1");
   const limit = 12;
   const skip = (page - 1) * limit;
@@ -99,7 +101,8 @@ function ProductGridSkeleton() {
   );
 }
 
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+export default async function ProductsPage({ searchParams: searchParamsPromise }: ProductsPageProps) {
+  const searchParams = await searchParamsPromise;
   const { products, total, categories, totalPages, page } = await getProducts(searchParams);
 
   const buildUrl = (updates: Record<string, string | undefined>) => {

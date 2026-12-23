@@ -99,7 +99,7 @@ describe("/api/products", () => {
     it("rejects unauthenticated requests — this was previously unguarded entirely", async () => {
       mockGetServerSession.mockResolvedValue(null);
       const res = await updateProduct(makeRequest("PATCH", { price: 10 }), {
-        params: { id: "p1" },
+        params: Promise.resolve({ id: "p1" }),
       });
       expect(res.status).toBe(403);
       expect(mockPrisma.product.update).not.toHaveBeenCalled();
@@ -108,7 +108,7 @@ describe("/api/products", () => {
     it("rejects non-admin users", async () => {
       mockGetServerSession.mockResolvedValue({ user: { role: "USER" } });
       const res = await updateProduct(makeRequest("PATCH", { price: 10 }), {
-        params: { id: "p1" },
+        params: Promise.resolve({ id: "p1" }),
       });
       expect(res.status).toBe(403);
       expect(mockPrisma.product.update).not.toHaveBeenCalled();
@@ -119,7 +119,7 @@ describe("/api/products", () => {
       mockPrisma.product.update.mockResolvedValue({ id: "p1", price: 10 });
 
       const res = await updateProduct(makeRequest("PATCH", { price: 10 }), {
-        params: { id: "p1" },
+        params: Promise.resolve({ id: "p1" }),
       });
 
       expect(res.status).toBe(200);
@@ -130,7 +130,7 @@ describe("/api/products", () => {
   describe("DELETE /api/products/[id] (admin soft-delete)", () => {
     it("rejects unauthenticated requests — this was previously unguarded entirely", async () => {
       mockGetServerSession.mockResolvedValue(null);
-      const res = await deleteProduct(makeRequest("DELETE"), { params: { id: "p1" } });
+      const res = await deleteProduct(makeRequest("DELETE"), { params: Promise.resolve({ id: "p1" }) });
       expect(res.status).toBe(403);
       expect(mockPrisma.product.update).not.toHaveBeenCalled();
     });
@@ -139,7 +139,7 @@ describe("/api/products", () => {
       mockGetServerSession.mockResolvedValue({ user: { role: "ADMIN" } });
       mockPrisma.product.update.mockResolvedValue({ id: "p1", isActive: false });
 
-      const res = await deleteProduct(makeRequest("DELETE"), { params: { id: "p1" } });
+      const res = await deleteProduct(makeRequest("DELETE"), { params: Promise.resolve({ id: "p1" }) });
 
       expect(res.status).toBe(200);
       expect(mockPrisma.product.update).toHaveBeenCalledWith(

@@ -16,7 +16,7 @@ import {
 import { AddToCartButton } from "@/components/product/add-to-cart-button";
 
 interface ProductPageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 async function getProduct(slug: string) {
@@ -44,7 +44,8 @@ async function getProduct(slug: string) {
 }
 
 export async function generateMetadata({ params }: ProductPageProps) {
-  const data = await getProduct(params.id);
+  const { id } = await params;
+  const data = await getProduct(id);
   if (!data) return { title: "Product Not Found" };
 
   return {
@@ -57,7 +58,8 @@ export async function generateMetadata({ params }: ProductPageProps) {
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const data = await getProduct(params.id);
+  const { id } = await params;
+  const data = await getProduct(id);
 
   if (!data) {
     // Rendered inline rather than calling notFound() — nested not-found.tsx
