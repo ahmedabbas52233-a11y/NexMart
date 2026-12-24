@@ -43,7 +43,7 @@ describe("ProductCard", () => {
 
   it("renders price", () => {
     render(<ProductCard product={makeProduct()} />);
-    expect(screen.getByText("$99.99")).toBeInTheDocument();
+    expect(screen.getByText("£99.99")).toBeInTheDocument();
   });
 
   it("renders out of stock state", () => {

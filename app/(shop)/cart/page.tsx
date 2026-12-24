@@ -160,13 +160,9 @@ export default function CartPage() {
                 </span>
                 <span>{shipping === 0 ? "Free" : formatPrice(shipping)}</span>
               </div>
-              <div className="flex justify-between text-text-secondary">
-                <span>Tax (8%)</span>
-                <span>{formatPrice(tax)}</span>
-              </div>
               {shipping > 0 && (
                 <p className="text-xs text-primary">
-                  Add {formatPrice(FREE_SHIPPING_THRESHOLD - totalPrice)} more for free shipping!
+                  Add {formatPrice(FREE_SHIPPING_THRESHOLD - totalPrice)} more for free UK delivery.
                 </p>
               )}
             </div>
@@ -176,6 +172,7 @@ export default function CartPage() {
                 <span className="text-base font-semibold text-text-primary">Total</span>
                 <span className="text-xl font-bold text-primary">{formatPrice(grandTotal)}</span>
               </div>
+              <p className="mt-1 text-right text-xs text-text-secondary">Includes VAT of {formatPrice(tax)}</p>
             </div>
 
             <Link href="/checkout">

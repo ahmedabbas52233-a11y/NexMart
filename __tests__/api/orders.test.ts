@@ -49,11 +49,11 @@ function makeRequest(method: string, body?: unknown, url = "http://localhost/api
 const validAddress = {
   shippingName: "Jane Doe",
   shippingEmail: "jane@example.com",
-  shippingAddress: "123 Main St",
-  shippingCity: "Springfield",
-  shippingState: "IL",
-  shippingZip: "62701",
-  shippingCountry: "United States",
+  shippingAddress: "10 Downing Street",
+  shippingCity: "London",
+  shippingState: "",
+  shippingZip: "SW1A 2AA",
+  shippingCountry: "United Kingdom",
 };
 
 describe("/api/orders", () => {
@@ -83,6 +83,35 @@ describe("/api/orders", () => {
       mockGetServerSession.mockResolvedValue({ user: { id: "user-1" } });
       const res = await createOrder(makeRequest("POST", { shippingName: "Jane" }));
       expect(res.status).toBe(400);
+    });
+
+    it("rejects a UK address with an invalid postcode", async () => {
+      mockGetServerSession.mockResolvedValue({ user: { id: "user-1" } });
+      const res = await createOrder(makeRequest("POST", { ...validAddress, shippingZip: "12345" }));
+      const data = await res.json();
+      expect(res.status).toBe(400);
+      expect(data.error).toMatch(/postcode/i);
+    });
+
+    it("accepts a UK address with no county, and a lower-case postcode without a space", async () => {
+      mockGetServerSession.mockResolvedValue({ user: { id: "user-1" } });
+      mockTx.cartItem.findMany.mockResolvedValue([]);
+      const noCounty: Partial<typeof validAddress> = { ...validAddress, shippingZip: "m11ae" };
+      delete noCounty.shippingState;
+      const res = await createOrder(makeRequest("POST", noCounty));
+      const data = await res.json();
+      // Validation passed; the request only fails because the cart is empty.
+      expect(data.error).toMatch(/empty/i);
+    });
+
+    it("still accepts addresses outside the UK", async () => {
+      mockGetServerSession.mockResolvedValue({ user: { id: "user-1" } });
+      mockTx.cartItem.findMany.mockResolvedValue([]);
+      const res = await createOrder(
+        makeRequest("POST", { ...validAddress, shippingCity: "Lahore", shippingZip: "54000", shippingCountry: "Pakistan" })
+      );
+      const data = await res.json();
+      expect(data.error).toMatch(/empty/i);
     });
 
     it("rejects checkout when the cart is empty", async () => {

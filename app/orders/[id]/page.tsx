@@ -78,6 +78,11 @@ export default function OrderDetailPage() {
     );
   }
 
+  // Orders placed before VAT-inclusive pricing stored tax added on top of the total.
+  const taxAddedOnTop =
+    Number(order.tax) > 0 &&
+    Math.abs(Number(order.subtotal) + Number(order.shipping) + Number(order.tax) - Number(order.total)) < 0.01;
+
   return (
     <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12">
       <div className="text-center mb-8">
@@ -126,14 +131,19 @@ export default function OrderDetailPage() {
             <span>Shipping</span>
             <span>{Number(order.shipping) === 0 ? "Free" : formatPrice(Number(order.shipping))}</span>
           </div>
-          <div className="flex justify-between text-text-secondary">
-            <span>Tax</span>
-            <span>{formatPrice(Number(order.tax))}</span>
-          </div>
+          {taxAddedOnTop && (
+            <div className="flex justify-between text-text-secondary">
+              <span>Tax</span>
+              <span>{formatPrice(Number(order.tax))}</span>
+            </div>
+          )}
           <div className="flex justify-between font-semibold text-text-primary pt-2 border-t border-border">
             <span>Total</span>
             <span>{formatPrice(Number(order.total))}</span>
           </div>
+          {!taxAddedOnTop && Number(order.tax) > 0 && (
+            <p className="text-right text-xs text-text-secondary">Includes VAT of {formatPrice(Number(order.tax))}</p>
+          )}
         </div>
       </div>
 

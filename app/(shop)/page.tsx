@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/db";
-import { serialize, formatPrice, FREE_SHIPPING_THRESHOLD } from "@/lib/utils";
+import { serialize, formatPrice, FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST } from "@/lib/utils";
 import { ProductCard } from "@/components/product/product-card";
 import { ArrowRight, Truck, PackageCheck, Lock, Info } from "lucide-react";
 
@@ -249,7 +249,7 @@ export default async function HomePage() {
             <Truck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
             <p className="text-sm text-text-muted">
               <strong className="block text-text-primary">Free shipping over {formatPrice(FREE_SHIPPING_THRESHOLD)}</strong>
-              Otherwise a flat $15, worked out at checkout.
+              Otherwise a flat {formatPrice(STANDARD_SHIPPING_COST)}, worked out at checkout.
             </p>
           </li>
           <li className="flex gap-3">

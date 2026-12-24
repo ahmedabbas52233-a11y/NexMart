@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "How does shipping and tax work?",
-    a: "Orders over $75 get free shipping; otherwise a flat $15 shipping fee applies, plus an 8% tax rate on the subtotal. These are demo values, not configurable per-order.",
+    a: "Orders of £50 or more ship free; otherwise UK delivery is a flat £3.99. All prices include VAT at 20%, so nothing is added at checkout. These are demo values, not configurable per-order.",
   },
   {
     q: "Is my data safe?",
