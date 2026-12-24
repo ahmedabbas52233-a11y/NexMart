@@ -6,12 +6,12 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatPrice(price: number | string | null | undefined): string {
-  if (price == null) return "$0.00";
+  if (price == null) return "£0.00";
   const num = typeof price === "string" ? parseFloat(price) : price;
-  if (isNaN(num)) return "$0.00";
-  return new Intl.NumberFormat("en-US", {
+  if (isNaN(num)) return "£0.00";
+  return new Intl.NumberFormat("en-GB", {
     style: "currency",
-    currency: "USD",
+    currency: "GBP",
     minimumFractionDigits: 2,
   }).format(num);
 }

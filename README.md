@@ -240,7 +240,7 @@ ADMIN_PASSWORD="Admin123!"
 ```bash
 npx prisma generate      # generate the Prisma client
 npx prisma db push       # push schema to your database
-npm run db:seed          # seed 40 products across 5 categories + admin user
+npm run db:seed          # seed 60 products across 5 categories, 3 to 4 photos each + admin user
 ```
 
 The seed is safe to re-run: it updates existing products and categories by slug, so running it against a live database refreshes names, prices and photos without touching users or orders.

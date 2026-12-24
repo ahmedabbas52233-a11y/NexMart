@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Ahmad Abbas Hussain", url: "https://www.linkedin.com/in/ahmadabbashussain" }],
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     siteName: "NexMart",
   },
   twitter: { card: "summary_large_image" },
@@ -54,7 +54,7 @@ export default async function RootLayout({
   const categories = await getNavCategories();
 
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${bricolage.variable}`}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <Providers>
           <div className="flex min-h-screen flex-col">

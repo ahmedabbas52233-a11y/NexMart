@@ -35,28 +35,28 @@ describe("cn()", () => {
 // ─── formatPrice() ────────────────────────────────────────────────────────────
 describe("formatPrice()", () => {
   it("formats a number as USD with two decimal places", () => {
-    expect(formatPrice(29.99)).toBe("$29.99");
+    expect(formatPrice(29.99)).toBe("£29.99");
   });
 
   it("formats a string price correctly", () => {
-    expect(formatPrice("149.00")).toBe("$149.00");
+    expect(formatPrice("149.00")).toBe("£149.00");
   });
 
-  it("formats zero as $0.00", () => {
-    expect(formatPrice(0)).toBe("$0.00");
+  it("formats zero as £0.00", () => {
+    expect(formatPrice(0)).toBe("£0.00");
   });
 
   it("adds comma separators for thousands", () => {
-    expect(formatPrice(1299.99)).toBe("$1,299.99");
+    expect(formatPrice(1299.99)).toBe("£1,299.99");
   });
 
   it("formats whole numbers with .00", () => {
-    expect(formatPrice(50)).toBe("$50.00");
+    expect(formatPrice(50)).toBe("£50.00");
   });
 
   it("rounds to 2 decimal places", () => {
     // Intl.NumberFormat rounds 29.999 → $30.00
-    expect(formatPrice(29.999)).toBe("$30.00");
+    expect(formatPrice(29.999)).toBe("£30.00");
   });
 });
 

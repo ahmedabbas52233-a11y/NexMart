@@ -1,12 +1,12 @@
-import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST, TAX_RATE } from "@/lib/utils";
+import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST, TAX_RATE, formatPrice } from "@/lib/utils";
 import { Info } from "lucide-react";
 
 export default function AdminSettingsPage() {
   const settings = [
     { label: "Store Name", value: "NexMart" },
-    { label: "Currency", value: "USD" },
-    { label: "Free Shipping Threshold", value: `$${FREE_SHIPPING_THRESHOLD.toFixed(2)}` },
-    { label: "Standard Shipping Cost", value: `$${STANDARD_SHIPPING_COST.toFixed(2)}` },
+    { label: "Currency", value: "GBP (£)" },
+    { label: "Free Shipping Threshold", value: formatPrice(FREE_SHIPPING_THRESHOLD) },
+    { label: "Standard Shipping Cost", value: formatPrice(STANDARD_SHIPPING_COST) },
     { label: "Tax Rate", value: `${(TAX_RATE * 100).toFixed(0)}%` },
     { label: "Google Sign-In", value: process.env.GOOGLE_CLIENT_ID ? "Enabled" : "Disabled (no client ID configured)" },
   ];
