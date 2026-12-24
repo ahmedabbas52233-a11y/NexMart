@@ -146,7 +146,7 @@ export function CartDrawer() {
               <span className="text-lg font-bold text-text-primary">{formatPrice(totalPrice)}</span>
             </div>
             <p className="text-xs text-text-secondary">
-              Shipping and taxes calculated at checkout
+              Prices include VAT. Delivery is worked out at checkout.
             </p>
             <Link href="/cart" onClick={() => setCartOpen(false)}>
               <Button size="lg" fullWidth>

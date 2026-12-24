@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import {
   calculateOrderTotals,
   FREE_SHIPPING_THRESHOLD,
+  STANDARD_SHIPPING_COST,
+  VAT_RATE,
+  isUkPostcode,
   cn,
   formatPrice,
   calculateDiscount,
@@ -142,21 +145,42 @@ describe("truncate()", () => {
   });
 });
 
-describe("calculateOrderTotals()", () => {
-  it("charges standard shipping below the free-shipping threshold", () => {
-    expect(calculateOrderTotals(50)).toEqual({ subtotal: 50, shipping: 15, tax: 4, total: 69 });
+describe("calculateOrderTotals() with VAT-inclusive UK pricing", () => {
+  it("adds standard delivery below the free-delivery threshold and adds no tax on top", () => {
+    const t = calculateOrderTotals(30);
+    expect(t.shipping).toBe(STANDARD_SHIPPING_COST);
+    expect(t.total).toBe(33.99);
   });
 
-  it("ships free once the subtotal passes the threshold", () => {
-    const t = calculateOrderTotals(FREE_SHIPPING_THRESHOLD + 0.01);
-    expect(t.shipping).toBe(0);
+  it("reports the VAT already contained in the total (one sixth at 20%)", () => {
+    expect(calculateOrderTotals(120)).toEqual({ subtotal: 120, shipping: 0, tax: 20, total: 120 });
   });
 
-  it("charges shipping at exactly the threshold", () => {
-    expect(calculateOrderTotals(FREE_SHIPPING_THRESHOLD).shipping).toBe(15);
+  it("includes delivery in the VAT figure", () => {
+    // 30 + 3.99 = 33.99, of which VAT is 33.99 - 33.99 / 1.2 = 5.665 -> 5.67
+    expect(calculateOrderTotals(30).tax).toBe(5.67);
+  });
+
+  it("delivers free from exactly the threshold", () => {
+    expect(calculateOrderTotals(FREE_SHIPPING_THRESHOLD).shipping).toBe(0);
+    expect(calculateOrderTotals(FREE_SHIPPING_THRESHOLD - 0.01).shipping).toBe(STANDARD_SHIPPING_COST);
+  });
+
+  it("uses the 20% UK standard rate", () => {
+    expect(VAT_RATE).toBe(0.2);
   });
 
   it("returns zeros for an empty cart", () => {
     expect(calculateOrderTotals(0)).toEqual({ subtotal: 0, shipping: 0, tax: 0, total: 0 });
+  });
+});
+
+describe("isUkPostcode()", () => {
+  it.each(["SW1A 1AA", "M1 1AE", "B33 8TH", "CR2 6XH", "DN55 1PT", "ec1a1bb"])("accepts %s", (pc) => {
+    expect(isUkPostcode(pc)).toBe(true);
+  });
+
+  it.each(["12345", "SW1A", "1AA SW1", ""])("rejects %j", (pc) => {
+    expect(isUkPostcode(pc)).toBe(false);
   });
 });

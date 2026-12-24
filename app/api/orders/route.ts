@@ -3,7 +3,7 @@ import { getServerSession } from "next-auth";
 import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { authOptions } from "@/lib/auth";
-import { calculateOrderTotals, generateOrderNumber } from "@/lib/utils";
+import { calculateOrderTotals, generateOrderNumber, isUkPostcode } from "@/lib/utils";
 import { z } from "zod";
 
 const checkoutSchema = z.object({
@@ -12,10 +12,14 @@ const checkoutSchema = z.object({
   shippingEmail: z.string().email("A valid email is required"),
   shippingAddress: z.string().min(5, "Address is required"),
   shippingCity: z.string().min(1, "City is required"),
-  shippingState: z.string().min(1, "State is required"),
-  shippingZip: z.string().min(3, "ZIP/postal code is required"),
-  shippingCountry: z.string().min(2, "Country is required"),
-});
+  // County is optional in UK addresses.
+  shippingState: z.string().trim().optional().default(""),
+  shippingZip: z.string().trim().min(3, "Postcode is required"),
+  shippingCountry: z.string().trim().min(2, "Country is required"),
+}).refine(
+  (d) => !/^(uk|united kingdom|great britain|gb)$/i.test(d.shippingCountry) || isUkPostcode(d.shippingZip),
+  { message: "Enter a valid UK postcode, for example SW1A 1AA", path: ["shippingZip"] }
+);
 
 /**
  * GET /api/orders

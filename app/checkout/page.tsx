@@ -19,7 +19,7 @@ const initialForm = {
   shippingCity: "",
   shippingState: "",
   shippingZip: "",
-  shippingCountry: "United States",
+  shippingCountry: "United Kingdom",
 };
 
 export default function CheckoutPage() {
@@ -133,7 +133,7 @@ export default function CheckoutPage() {
                 required
               />
               <Input
-                label="Street Address"
+                label="Address"
                 value={form.shippingAddress}
                 onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })}
                 required
@@ -146,17 +146,17 @@ export default function CheckoutPage() {
                   required
                 />
                 <Input
-                  label="State / Province"
+                  label="County (optional)"
                   value={form.shippingState}
                   onChange={(e) => setForm({ ...form, shippingState: e.target.value })}
-                  required
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <Input
-                  label="ZIP / Postal Code"
+                  label="Postcode"
                   value={form.shippingZip}
-                  onChange={(e) => setForm({ ...form, shippingZip: e.target.value })}
+                  onChange={(e) => setForm({ ...form, shippingZip: e.target.value.toUpperCase() })}
+                  autoComplete="postal-code"
                   required
                 />
                 <Input
@@ -216,14 +216,11 @@ export default function CheckoutPage() {
               <span>Shipping</span>
               <span>{shipping === 0 ? "Free" : formatPrice(shipping)}</span>
             </div>
-            <div className="flex justify-between text-text-secondary">
-              <span>Tax</span>
-              <span>{formatPrice(tax)}</span>
-            </div>
             <div className="flex justify-between font-semibold text-text-primary pt-2 border-t border-border">
               <span>Total</span>
               <span>{formatPrice(total)}</span>
             </div>
+            <p className="text-right text-xs text-text-secondary">Includes VAT of {formatPrice(tax)}</p>
           </div>
         </div>
       </div>

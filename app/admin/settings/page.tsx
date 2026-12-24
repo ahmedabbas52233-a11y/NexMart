@@ -1,4 +1,4 @@
-import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST, TAX_RATE, formatPrice } from "@/lib/utils";
+import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST, VAT_RATE, formatPrice } from "@/lib/utils";
 import { Info } from "lucide-react";
 
 export default function AdminSettingsPage() {
@@ -7,7 +7,7 @@ export default function AdminSettingsPage() {
     { label: "Currency", value: "GBP (£)" },
     { label: "Free Shipping Threshold", value: formatPrice(FREE_SHIPPING_THRESHOLD) },
     { label: "Standard Shipping Cost", value: formatPrice(STANDARD_SHIPPING_COST) },
-    { label: "Tax Rate", value: `${(TAX_RATE * 100).toFixed(0)}%` },
+    { label: "VAT (included in prices)", value: `${(VAT_RATE * 100).toFixed(0)}%` },
     { label: "Google Sign-In", value: process.env.GOOGLE_CLIENT_ID ? "Enabled" : "Disabled (no client ID configured)" },
   ];
 
