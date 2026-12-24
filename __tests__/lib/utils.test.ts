@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
+  calculateOrderTotals,
+  FREE_SHIPPING_THRESHOLD,
   cn,
   formatPrice,
   calculateDiscount,
@@ -137,5 +139,24 @@ describe("truncate()", () => {
 
   it("handles limit of 0 — returns ellipsis only", () => {
     expect(truncate("Hello", 0)).toBe("...");
+  });
+});
+
+describe("calculateOrderTotals()", () => {
+  it("charges standard shipping below the free-shipping threshold", () => {
+    expect(calculateOrderTotals(50)).toEqual({ subtotal: 50, shipping: 15, tax: 4, total: 69 });
+  });
+
+  it("ships free once the subtotal passes the threshold", () => {
+    const t = calculateOrderTotals(FREE_SHIPPING_THRESHOLD + 0.01);
+    expect(t.shipping).toBe(0);
+  });
+
+  it("charges shipping at exactly the threshold", () => {
+    expect(calculateOrderTotals(FREE_SHIPPING_THRESHOLD).shipping).toBe(15);
+  });
+
+  it("returns zeros for an empty cart", () => {
+    expect(calculateOrderTotals(0)).toEqual({ subtotal: 0, shipping: 0, tax: 0, total: 0 });
   });
 });

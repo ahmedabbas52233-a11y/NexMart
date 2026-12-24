@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { Suspense } from "react";
 import Link from "next/link";
-import { Prisma } from "@prisma/client";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { ProductCard } from "@/components/product/product-card";
 import { serialize } from "@/lib/utils";
@@ -15,18 +15,20 @@ import {
   ArrowRight
 } from "lucide-react";
 
-interface ProductsPageProps {
-  searchParams: {
+type ProductSearchParams = {
     category?: string;
     search?: string;
     minPrice?: string;
     maxPrice?: string;
     sortBy?: "price-asc" | "price-desc" | "newest" | "rating";
     page?: string;
-  };
+};
+
+interface ProductsPageProps {
+  searchParams: Promise<ProductSearchParams>;
 }
 
-async function getProducts(searchParams: ProductsPageProps["searchParams"]) {
+async function getProducts(searchParams: ProductSearchParams) {
   const page = parseInt(searchParams.page || "1");
   const limit = 12;
   const skip = (page - 1) * limit;
@@ -99,7 +101,8 @@ function ProductGridSkeleton() {
   );
 }
 
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+export default async function ProductsPage({ searchParams: searchParamsPromise }: ProductsPageProps) {
+  const searchParams = await searchParamsPromise;
   const { products, total, categories, totalPages, page } = await getProducts(searchParams);
 
   const buildUrl = (updates: Record<string, string | undefined>) => {
@@ -124,7 +127,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </>
           )}
         </nav>
-        <h1 className="text-heading-1 text-text-primary">
+        <h1 className="font-display text-heading-1 font-bold tracking-tight text-primary-800">
           {searchParams.search 
             ? `Search: "${searchParams.search}"` 
             : searchParams.category 
@@ -171,11 +174,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               <h3 className="font-semibold text-text-primary mb-3">Price Range</h3>
               <div className="space-y-2">
                 {[
-                  { label: "Under $100", min: "0", max: "100" },
-                  { label: "$100 - $500", min: "100", max: "500" },
-                  { label: "$500 - $1000", min: "500", max: "1000" },
-                  { label: "$1000 - $2000", min: "1000", max: "2000" },
-                  { label: "Over $2000", min: "2000", max: "999999" },
+                  { label: "Under $25", min: "0", max: "25" },
+                  { label: "$25 to $50", min: "25", max: "50" },
+                  { label: "$50 to $100", min: "50", max: "100" },
+                  { label: "$100 to $250", min: "100", max: "250" },
+                  { label: "Over $250", min: "250", max: "999999" },
                 ].map((range) => (
                   <Link
                     key={range.label}

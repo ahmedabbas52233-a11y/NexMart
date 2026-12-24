@@ -18,6 +18,7 @@ dist/
 
 # Prisma
 prisma/migrations/
+lib/generated/
 
 # Debug
 npm-debug.log*
@@ -39,3 +40,4 @@ coverage/
 
 # Vercel
 .vercel
+*.tsbuildinfo

@@ -7,13 +7,13 @@ vi.mock("next-auth/jwt", () => ({
   getToken: (...args: unknown[]) => mockGetToken(...args),
 }));
 
-const { middleware } = await import("@/middleware");
+const { proxy: middleware } = await import("@/proxy");
 
 function makeRequest(path: string) {
   return new NextRequest(new URL(path, "http://localhost"));
 }
 
-describe("middleware", () => {
+describe("proxy (admin guard and security headers)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });

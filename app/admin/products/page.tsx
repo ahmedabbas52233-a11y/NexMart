@@ -69,11 +69,6 @@ export default function AdminProductsPage() {
   const [pagination, setPagination] = useState({ page: 1, limit: 50, total: 0, totalPages: 1 });
   const [stats, setStats] = useState({ total: 0, inStock: 0, featured: 0, outOfStock: 0 });
 
-  useEffect(() => {
-    fetchProducts(page);
-    fetchCategories();
-  }, [page]);
-
   const fetchProducts = async (pageNum: number) => {
     setLoading(true);
     try {
@@ -102,6 +97,11 @@ export default function AdminProductsPage() {
       console.error("Failed to fetch categories:", error);
     }
   };
+
+  useEffect(() => {
+    fetchProducts(page);
+    fetchCategories();
+  }, [page]);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

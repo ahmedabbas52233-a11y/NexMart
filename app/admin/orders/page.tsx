@@ -34,10 +34,6 @@ export default function AdminOrdersPage() {
   const [pagination, setPagination] = useState({ page: 1, limit: 50, total: 0, totalPages: 1 });
   const [stats, setStats] = useState({ total: 0, pending: 0, delivered: 0, revenue: 0 });
 
-  useEffect(() => {
-    fetchOrders(page);
-  }, [page]);
-
   const fetchOrders = async (pageNum: number) => {
     setLoading(true);
     try {
@@ -54,6 +50,10 @@ export default function AdminOrdersPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchOrders(page);
+  }, [page]);
 
   const updateStatus = async (orderId: string, status: string) => {
     setUpdating(orderId);

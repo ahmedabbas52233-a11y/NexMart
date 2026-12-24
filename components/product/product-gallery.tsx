@@ -29,7 +29,7 @@ export function ProductGallery({ images, name, discount, inStock }: ProductGalle
         />
         {discount && (
           <Badge variant="destructive" className="absolute top-4 left-4 text-sm px-3 py-1">
-            -{discount}% OFF
+            {discount}% off
           </Badge>
         )}
         {!inStock && (

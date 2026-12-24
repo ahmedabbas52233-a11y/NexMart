@@ -65,7 +65,7 @@ describe("/api/admin/orders", () => {
   it("PATCH rejects non-admins", async () => {
     mockGetServerSession.mockResolvedValue(USER_SESSION);
     const res = await updateOrder(makeRequest("PATCH", "http://localhost/api/admin/orders/o1", { status: "SHIPPED" }), {
-      params: { id: "o1" },
+      params: Promise.resolve({ id: "o1" }),
     });
     expect(res.status).toBe(403);
   });
@@ -73,7 +73,7 @@ describe("/api/admin/orders", () => {
   it("PATCH rejects an invalid status value", async () => {
     mockGetServerSession.mockResolvedValue(ADMIN_SESSION);
     const res = await updateOrder(makeRequest("PATCH", "http://localhost/api/admin/orders/o1", { status: "NOT_REAL" }), {
-      params: { id: "o1" },
+      params: Promise.resolve({ id: "o1" }),
     });
     expect(res.status).toBe(400);
   });
@@ -83,7 +83,7 @@ describe("/api/admin/orders", () => {
     mockPrisma.order.update.mockResolvedValue({ id: "o1", status: "SHIPPED" });
 
     const res = await updateOrder(makeRequest("PATCH", "http://localhost/api/admin/orders/o1", { status: "SHIPPED" }), {
-      params: { id: "o1" },
+      params: Promise.resolve({ id: "o1" }),
     });
     const data = await res.json();
 

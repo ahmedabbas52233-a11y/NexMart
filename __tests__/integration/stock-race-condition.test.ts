@@ -35,8 +35,9 @@ describeIfDb("Stock race condition (real Postgres)", () => {
   let testProductId: string;
 
   beforeAll(async () => {
-    const { PrismaClient } = await import("@prisma/client");
-    prisma = new PrismaClient({ datasources: { db: { url: TEST_DATABASE_URL } } });
+    const { PrismaClient } = await import("@/lib/generated/prisma/client");
+    const { PrismaPg } = await import("@prisma/adapter-pg");
+    prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: TEST_DATABASE_URL }) });
 
     const category = await prisma.category.create({
       data: { name: "__test_category__", slug: `__test_category_${Date.now()}__` },

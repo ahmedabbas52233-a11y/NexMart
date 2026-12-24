@@ -11,12 +11,13 @@ import { z } from "zod";
  * Never expose server secrets to the browser bundle.
  */
 
-const serverEnvSchema = z.object({
+export const serverEnvSchema = z.object({
   // Database
   DATABASE_URL: z
     .string()
     .min(1, "DATABASE_URL is required")
-    .startsWith("postgresql", "DATABASE_URL must be a PostgreSQL connection string"),
+    // Both schemes are valid: Vercel Postgres, Supabase and Heroku issue postgres:// URLs.
+    .regex(/^postgres(ql)?:\/\//, "DATABASE_URL must be a PostgreSQL connection string"),
 
   // NextAuth
   NEXTAUTH_URL: z
