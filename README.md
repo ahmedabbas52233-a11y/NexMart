@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma)](https://www.prisma.io/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/tests-196%20passing-brightgreen?logo=vitest)](./\_\_tests\_\_)
+[![Tests](https://img.shields.io/badge/tests-211%20passing-brightgreen?logo=vitest)](./\_\_tests\_\_)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
 [**Live Demo**](https://nex-mart-chi.vercel.app/) · [**Report Bug**](https://github.com/ahmedabbas52233-a11y/NexMart/issues) · [**Request Feature**](https://github.com/ahmedabbas52233-a11y/NexMart/issues)
@@ -170,7 +170,7 @@ ecommerce-fullstack-design/
 │   ├── email.ts                  # Password reset email (Resend, with console fallback)
 │   ├── env.ts                    # Zod env validation: fails fast on missing vars
 │   └── rate-limit.ts             # In-memory token bucket rate limiter
-├── __tests__/                    # Vitest test suite (196 tests)
+├── __tests__/                    # Vitest test suite (211 tests)
 │   ├── lib/                      # utils, rate-limit, auth (authorize + rate limiting)
 │   ├── hooks/useCart.test.ts     # Zustand store tests
 │   ├── api/                      # cart, products, orders, wishlist route tests
