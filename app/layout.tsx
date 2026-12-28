@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | NexMart",
   },
   description:
-    "A full-stack demo store with 40 products across electronics, clothing, home, sports and beauty. Built with Next.js 16, Prisma 7 and PostgreSQL. No real payments are taken.",
+    "A full-stack demo store with 60 products across electronics, clothing, home, sports and beauty. Built with Next.js 16, Prisma 7 and PostgreSQL. No real payments are taken.",
   keywords: ["next.js", "e-commerce", "prisma", "postgresql", "portfolio", "online store"],
   authors: [{ name: "Ahmad Abbas Hussain", url: "https://www.linkedin.com/in/ahmadabbashussain" }],
   openGraph: {
